@@ -31,9 +31,7 @@ class driver;
                     @(negedge vif.wr_clk);
                     vif.wr_en   = 0;
                     vif.wr_data = 0;
-                    // CHECK FULL AFTER 8 WRITES
                     if (write_count == 8) begin
-                        // Wait for pointer
                         repeat(3) @(posedge vif.wr_clk);
                         #1;
                         if (vif.full === 1'b1)
@@ -44,9 +42,7 @@ class driver;
                 end
             end
 
-          
-          
-            // ------------ READ OPERATION ------------
+        //read operation
             else if (tr.rd_en) begin
                 @(negedge vif.rd_clk);
                 if (vif.empty === 1'b1) begin
@@ -62,12 +58,9 @@ class driver;
                     @(negedge vif.rd_clk);
                     vif.rd_en = 0;
 
-                    // CHECK EMPTY AFTER 8 READS
                     if (read_count == 8) begin
-                   // Wait for pointer/status updates
                         repeat(3) @(posedge vif.rd_clk);
                         #1;
-
                         if (vif.empty === 1'b1)
                             $display("[PASS] FIFO EMPTY CHECK: EMPTY=1");
                         else
