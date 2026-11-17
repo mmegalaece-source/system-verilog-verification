@@ -1,10 +1,8 @@
 class generator;
-  mailbox gen2drv;   
-  mailbox gen2scr;
+  mailbox gen2drv;  
   
   function new(mailbox gen2drv,mailbox gen2scr);
         this.gen2drv = gen2drv;
-        this.gen2scr = gen2scr;
     endfunction
   
     task run();
@@ -16,7 +14,6 @@ class generator;
             tr.rd_en = 0;
             tr.wr_data = 8'hA0 + i;
             gen2drv.put(tr);
-            gen2scr.put(tr.wr_data);
             $display("[GENERATOR] WRITE DATA = %02h",tr.wr_data);
         end
       //read transaction
