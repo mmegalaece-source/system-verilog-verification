@@ -19,7 +19,6 @@ class scoreboard;
         transaction tr;
         repeat (20) begin
             mon2scr.get(tr);
-            // WRITE CHECKING
             if (tr.wr_en == 1'b1 && tr.full == 1'b0) begin
                 expected_q.push_back(tr.wr_data);
                 write_count++;
@@ -27,8 +26,6 @@ class scoreboard;
                 $display("[SCOREBOARD] WRITE DATA = %02h",
                          tr.wr_data);
             end
-
-            // FULL CHECKING
             if (tr.full == 1'b1) begin
                 if (expected_q.size() == 8) begin
                     $display("[SCOREBOARD] FULL CHECK PASS");
@@ -39,8 +36,6 @@ class scoreboard;
                     fail_count++;
                 end
             end
-
-            // READ CHECKING
             if (tr.rd_en == 1'b1 && tr.empty == 1'b0) begin
                 if (expected_q.size() > 0) begin
                     expected_data = expected_q.pop_front();
@@ -60,8 +55,6 @@ class scoreboard;
                     fail_count++;
                 end
             end
-
-            // EMPTY CHECKING
             if (tr.empty == 1'b1) begin
                 if (expected_q.size() == 0) begin
                     $display("[SCOREBOARD] EMPTY CHECK PASS");
@@ -73,15 +66,7 @@ class scoreboard;
                 end
             end
         end
-
-        // FINAL REPORT
-        $display("--------------------------------");
         $display("FIFO VERIFICATION");
-        $display("TOTAL WRITES = %0d", write_count);
-        $display("TOTAL READS = %0d", read_count);
-        $display("PASS COUNT = %0d", pass_count);
-        $display("FAIL COUNT = %0d", fail_count);
-
         if (fail_count == 0)
             $display("FIFO VERIFICATION PASSED");
         else
