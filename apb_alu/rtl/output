@@ -1,0 +1,62 @@
+TEST: ADD
+APB READ: Address=14 Data=19 Error=0
+APB READ: Address=4 Data=2 Error=0
+PASS: STATUS=00000002
+
+TEST: SUB
+APB READ: Address=14 Data=f Error=0
+APB READ: Address=4 Data=2 Error=0
+PASS: STATUS=00000002
+
+TEST: AND
+APB READ: Address=14 Data=8 Error=0
+APB READ: Address=4 Data=2 Error=0
+PASS: STATUS=00000002
+
+TEST: OR
+APB READ: Address=14 Data=e Error=0
+APB READ: Address=4 Data=2 Error=0
+PASS: STATUS=00000002
+
+TEST: XOR
+APB READ: Address=14 Data=6 Error=0
+APB READ: Address=4 Data=2 Error=0
+PASS: STATUS=00000002
+
+TEST: NOT
+APB READ: Address=14 Data=ffffffeb Error=0
+APB READ: Address=4 Data=2 Error=0
+PASS: STATUS=00000002
+
+TEST: RIGHT SHIFT
+APB READ: Address=14 Data=5 Error=0
+APB READ: Address=4 Data=2 Error=0
+PASS: STATUS=00000002
+
+TEST: LEFT SHIFT
+APB READ: Address=14 Data=c Error=0
+APB READ: Address=4 Data=2 Error=0
+PASS: STATUS=00000002
+
+TEST: COMPARE
+APB READ: Address=14 Data=1 Error=0
+APB READ: Address=4 Data=2 Error=0
+PASS: STATUS=00000002
+
+TEST: INVALID OPCODE
+APB READ: Address=14 Data=0 Error=0
+APB READ: Address=4 Data=6 Error=0
+PASS: STATUS=00000006
+TOTAL PASS = 10
+TOTAL FAIL = 0
+ALL TESTS PASSED!
+$finish called from file "testbench.sv", line 189.
+$finish at simulation time                 1950
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1950 ns
+CPU Time:      0.430 seconds;       Data structure size:   0.0Mb
+Mon Nov 30 23:32:38 2026
+Finding VCD file...
+./dump.vcd
+[2026-12-01 04:32:38 UTC] Opening EPWave...
+Done
